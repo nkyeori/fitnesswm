@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Онлайн тренер — персональні програми для жінок і чоловіків</title>
+  <meta name="description" content="Індивідуальні тренування, план харчування, підтримка 24/7 — для клієнтів будь-якого віку. Запис через Telegram-бота." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --accent:#00a8e8; --accent-2:#ff7a59; --muted:#98a0ad; --text:#e6eef8;
+      --radius:12px; --container:1100px; --shadow: 0 8px 30px rgba(2,8,23,0.6);
+      --glass: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#06101a 0%,var(--bg) 100%);
+      color:var(--text);line-height:1.45;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--container);margin:28px auto;padding:20px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:18px;border-radius:14px;background:rgba(255,255,255,0.02);
+      box-shadow:var(--shadow);backdrop-filter: blur(6px);
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#4fd8ff);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#042233;font-size:20px
+    }
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);font-weight:600;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,0.02);color:var(--text)}
+    .hero{
+      display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px;align-items:center;
+      background:var(--glass);padding:28px;border-radius:14px;
+    }
+    .hero-left h2{font-size:32px;margin:0 0 8px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;
+      color:#042233;background:var(--accent);box-shadow:0 6px 18px rgba(0,168,232,0.14);
+    }
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+    .btn svg{width:20px;height:20px;fill:#fff}
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+    .trainer-photo{width:100%;border-radius:10px;height:260px;object-fit:cover}
+    /* Features */
+    section{margin-top:36px}
+    h3.section-title{font-size:20px;margin:0 0 18px;text-align:center}
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+    .feature{background:var(--card);padding:18px;border-radius:12px;text-align:center}
+    .feature h4{margin:12px 0 6px;font-size:16px}
+    .feature p{color:var(--muted);font-size:14px;margin:0}
+    /* Packages */
+    .packages{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+    .pkg{flex:1 1 240px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;min-width:220px}
+    .pkg h4{margin:0 0 6px}
+    .pkg .price{font-weight:800;font-size:20px;color:var(--accent-2);margin:8px 0}
+    .pkg ul{list-style:none;padding:0;margin:8px 0;color:var(--muted)}
+    .pkg li{padding:6px 0;border-top:1px dashed rgba(255,255,255,0.02)}
+    .pkg .buy{margin-top:10px;display:inline-block}
+    /* Motivation gallery */
+    .motive{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .motive img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .test{background:var(--card);padding:14px;border-radius:12px}
+    .test strong{display:block;margin-bottom:8px}
+    .test p{color:var(--muted);font-size:14px}
+    /* FAQ */
+    .faq{max-width:900px;margin:0 auto}
+    .faq dt{font-weight:700;margin-top:12px}
+    .faq dd{margin:6px 0 12px;color:var(--muted)}
+    /* Footer */
+    footer{margin-top:36px;text-align:center;padding:20px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    footer .small{color:var(--muted);font-size:13px}
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+      .motive{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .motive img{height:140px}
+      header{flex-direction:column;align-items:flex-start}
+      nav{width:100%;justify-content:flex-end}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">FT</div>
+        <div>
+          <h1>Тренер Тарас Галущак</h1>
+          <div style="color:var(--muted);font-size:13px">Онлайн тренування • Харчування • Підтримка</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Послуги</a>
+        <a href="#packages">Пакети</a>
+        <a href="#motive">Мотивація</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-left">
+          <h2>Індивідуальні програми тренувань та харчування для жінок і чоловіків</h2>
+          <p>Персональний підхід, реальні результати та щоденна підтримка. Підготую план під твої цілі: схуднення, набір м'язової маси або тонус.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://t.me/FitnessOnlineCoachBot" target="_blank" aria-label="Записатися через Telegram">Записатися в боті</a>
+            <a class="btn secondary" href="#packages">Переглянути пакети</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
